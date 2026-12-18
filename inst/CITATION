@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "TRACE: Time-Resolved Regulatory Analysis and Causal Evaluation",
+  author = person("Guizhong", "Cui"),
+  year = "2026",
+  note = "R package version 0.1.1",
+  url = "https://github.com/Cui-GZLab/TRACE"
+)

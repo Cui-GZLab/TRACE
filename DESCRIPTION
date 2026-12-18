@@ -1,0 +1,33 @@
+Package: TRACE
+Type: Package
+Title: Time-Resolved Regulatory Analysis and Causal Evaluation
+Version: 0.1.1
+Authors@R: person("Guizhong", "Cui", email = "Cui-GZLab@users.noreply.github.com", role = c("aut", "cre"))
+Description: Implements an integrative workflow for inferring time-resolved
+    regulatory networks from developmental trajectories. The package combines
+    ImpulseDE2 temporal modelling, regulon activity, dynamic regulatory-chain
+    reconstruction, first- and second-order in silico perturbation scoring,
+    regulator prioritization, optional supervised pseudotime ordering, and
+    Granger-causality testing. Both the original Impulse-curve demonstration
+    workflow and the supervised-pseudotime workflow are supported.
+License: MIT + file LICENSE
+URL: https://github.com/Cui-GZLab/TRACE
+BugReports: https://github.com/Cui-GZLab/TRACE/issues
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Imports:
+    lmtest,
+    stats,
+    utils,
+    vars
+Suggests:
+    ImpulseDE2,
+    SingleCellExperiment,
+    psupertime,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Config/testthat/edition: 3

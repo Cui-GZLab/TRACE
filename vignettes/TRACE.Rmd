@@ -1,0 +1,57 @@
+---
+title: "Getting started with TRACE"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with TRACE}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, message = FALSE, warning = FALSE)
+```
+
+TRACE integrates temporal expression dynamics, regulon activity, dynamic-chain reconstruction, perturbation scoring, and Granger-causality testing.
+
+## Standard input
+
+```{r input}
+library(TRACE)
+
+input <- trace_data(
+  expression_tpm = expression_tpm,
+  regulon_auc = regulon_auc,
+  sample_metadata = sample_metadata,
+  regulon_targets = regulon_targets,
+  tf_catalog = tf_catalog
+)
+```
+
+Expression and regulon-activity matrices use genes/regulons as rows and samples as columns. Metadata can use either lower-case standard names or the demo's `Sample`, `Stage`, and `Time` columns.
+
+## Complete workflow
+
+```{r run}
+fit <- run_TRACE(
+  input,
+  score_mode = "power",
+  perturbation_mode = "demo",
+  time_series = "impulse",
+  top_n = 5
+)
+fit
+```
+
+## Results
+
+```{r results}
+fit$perturbation
+fit$key_regulators
+fit$network_edges
+fit$granger
+export_trace_results(fit, "TRACE_results")
+```
+
+## Interpretation
+
+A significant Granger test means that lagged values of the upstream regulator improve prediction of the downstream target after accounting for the target's own lagged values. This is a temporal predictive relationship, not standalone evidence of direct physical regulation.

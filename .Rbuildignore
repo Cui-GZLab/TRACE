@@ -1,0 +1,10 @@
+^TRACE\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^\.Rlib$
+^.*\.tar\.gz$
+^\.DS_Store$
+^LICENSE\.md$
+^\.git$
+^\.gitignore$
+^\.github$
